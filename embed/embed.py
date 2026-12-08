@@ -118,12 +118,15 @@ def main():
     ap.add_argument("--input", default="spectrogram", choices=list(SPAN))
     ap.add_argument("--per-segment", type=int, default=4, help="events per segment, at evenly spaced times")
     ap.add_argument("--batch", type=int, default=16, help=f"events per request (at most {api.MAX_EVENTS})")
+    ap.add_argument("--force", action="store_true", help="embed again even if out/embed/ already holds this input")
     a = ap.parse_args()
     out = f"out/embed/{a.input}_n{a.per_segment}.npz"
-    if os.path.exists(out):
-        print(f"kept {out}")
-        return
     events, codes, seg_ids = build_events(a.input, a.per_segment)
+    if os.path.exists(out) and not a.force:
+        if list(np.load(out)["segment"]) == seg_ids:
+            print(f"kept {out}: already embedded, no API calls made (--force to embed again)")
+            return
+        sys.exit(f"{out} doesn't match data/prepared/: rerun with --force to embed again")
     print(f"endpoint {api.endpoint()}  model {api.MODEL}")
     shape = events[0]["shape"]
     print(f"{len(set(seg_ids))} segments -> {len(events)} events, input {a.input} {shape} "

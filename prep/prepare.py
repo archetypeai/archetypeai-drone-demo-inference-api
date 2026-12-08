@@ -42,8 +42,9 @@ endorse this example.
 
 - Kept the first 2,000,000 samples (50 ms) of each of the 454 CSV files (227 segments x 2 receivers), as 16-bit
   integers, and removed each recording's mean (`prep/extract.py`, `embed/embed.py: load`).
-- From each segment, took {per_segment} windows of {span:,} samples at evenly spaced times, and computed from each
-  the array in `{file}` (`embed/embed.py: to_array`): {what}.
+- From each segment, took windows at evenly spaced times, and computed from each window the array OmegaRF is sent
+  (`embed/embed.py: to_array`), one file per input:
+{files}
 - Computed each receiver's level per window: log10 of its rms.
 - Labels: the dataset's 5-digit class codes, from its file names; segment ids are `<code>_<segment>`.
 - Roles: `test` for each class's last quarter of segments by segment number, `library` for the rest.
@@ -110,9 +111,10 @@ def main():
         "sha256": sha, "made": datetime.date.today().isoformat(),
     }
     json.dump(manifest, open(mpath, "w"), indent=2)
+    files = "\n".join(f"  - `{name}`: {m['per_segment']} windows of {m['samples_per_event']:,} samples per segment; "
+                      f"{WHAT[m['input']]}" for name, m in sorted(manifest["files"].items()))
     with open("data/prepared/NOTICE.md", "w") as f:
-        f.write(NOTICE.format(per_segment=a.per_segment, span=SPAN_USED[a.input], file=os.path.basename(out),
-                              what=WHAT[a.input]))
+        f.write(NOTICE.format(files=files))
     print(f"wrote {out}: {len(arrays)} events from {len(segs)} segments, {arrays[0].shape}, "
           f"{os.path.getsize(out) / 1e6:.1f} MB; manifest.json, NOTICE.md")
     for r in ("library", "test"):

@@ -274,6 +274,9 @@ python embed/embed.py                      # --input spectrogram (default) | spe
 out/embed/spectrogram_n4.npz: (908, 1024)`, about 0.8 s per event. Both roles are embedded; labels and roles are
 never sent.
 
+**Run again**, it keeps the embeddings in `out/embed/` (`kept out/embed/spectrogram_n4.npz: already embedded, no API
+calls made`) as long as they match `data/prepared/`; `--force` embeds again.
+
 **Optional, to compare inputs in Stage 3a:** `python embed/embed.py --input spectrum` (~4 min) and
 `python embed/embed.py --input waveform --per-segment 2` (~20 min: 2.7 s an event). Stage 3a compares whichever
 inputs are embedded; with the spectrogram alone it chooses only the classifier.
