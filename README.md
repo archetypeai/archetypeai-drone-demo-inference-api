@@ -128,6 +128,9 @@ only the first 2,048 samples of the window: 0.05 ms.
 ## Setup
 
 ```sh
+git clone https://github.com/archetypeai/archetypeai-drone-demo-inference-api.git
+cd archetypeai-drone-demo-inference-api
+
 uv venv .venv && uv pip install -p .venv -r requirements.txt    # or: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 source .venv/bin/activate          # every command below assumes the venv is active
 cp .env.example .env               # then fill in ATAI_API_KEY
