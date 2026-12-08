@@ -130,17 +130,15 @@ only the first 2,048 samples of the window: 0.05 ms.
 ```sh
 uv venv .venv && uv pip install -p .venv -r requirements.txt    # or: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 source .venv/bin/activate          # every command below assumes the venv is active
-cat > .env <<EOF
-ATAI_API_KEY=sk_...
-ATAI_API_ENDPOINT=https://platform.stage.u1.archetypeai.app/api
-EOF
+cp .env.example .env               # then fill in ATAI_API_KEY
 ```
 
 - **A variable already exported in your shell wins over `.env`.** If Stage 2b answers `403 org_trial_expired` or `401`,
   check `env | grep ATAI`: a key meant for another deployment is set in the shell. `unset ATAI_API_KEY
   ATAI_API_ENDPOINT`, or run `env -u ATAI_API_KEY -u ATAI_API_ENDPOINT python ...`. Stage 2b prints the endpoint it uses
   first.
-- **OmegaRF is on staging** as of December 2026. Only Stage 2b needs a key.
+- **OmegaRF is on staging** as of December 2026, so `.env.example` points there; use a staging key. Only Stage 2b needs
+  a key.
 - **Reading RAR** needs `bsdtar` (built into macOS; on Linux `apt install libarchive-tools`) or `unrar`. Only
   Stage 0b reads RAR.
 
