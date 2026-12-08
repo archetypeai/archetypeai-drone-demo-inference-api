@@ -1,0 +1,212 @@
+{
+  "files": {
+    "spectrogram_n4.npz": {
+      "input": "spectrogram",
+      "per_segment": 4,
+      "events": 908,
+      "segments": 227,
+      "shape": [
+        2,
+        32,
+        128
+      ],
+      "dtype": "float32",
+      "samples_per_event": 393216,
+      "ms_per_event": 9.8304,
+      "sample_rate_hz": 40000000.0,
+      "event_axes": [
+        {
+          "kind": "CHANNEL",
+          "name": "receiver",
+          "coords": [
+            0,
+            1
+          ]
+        },
+        {
+          "kind": "TIME",
+          "unit": "s",
+          "scale": 0.0003072
+        },
+        {
+          "kind": "FREQUENCY",
+          "unit": "Hz",
+          "scale": 156250.0
+        }
+      ],
+      "events_per_class": {
+        "00000": 164,
+        "10000": 84,
+        "10001": 84,
+        "10010": 84,
+        "10011": 84,
+        "10100": 84,
+        "10101": 84,
+        "10110": 84,
+        "10111": 72,
+        "11000": 84
+      },
+      "roles": {
+        "library": {
+          "segments": 173,
+          "events": 692,
+          "rule": "the rest"
+        },
+        "test": {
+          "segments": 54,
+          "events": 216,
+          "rule": "each class's last quarter of segments by number"
+        }
+      },
+      "classes": {
+        "00000": "none, background",
+        "10000": "Bebop, on",
+        "10001": "Bebop, hovering",
+        "10010": "Bebop, flying",
+        "10011": "Bebop, flying+video",
+        "10100": "AR, on",
+        "10101": "AR, hovering",
+        "10110": "AR, flying",
+        "10111": "AR, flying+video",
+        "11000": "Phantom, on"
+      },
+      "sha256": "7427898c7f9cbb13f23d8bba87a4e8fd7892a97539de308a613f4df6b81bde7c",
+      "made": "2026-12-08"
+    },
+    "spectrum_n4.npz": {
+      "input": "spectrum",
+      "per_segment": 4,
+      "events": 908,
+      "segments": 227,
+      "shape": [
+        2,
+        1024
+      ],
+      "dtype": "float32",
+      "samples_per_event": 2048,
+      "ms_per_event": 0.0512,
+      "sample_rate_hz": 40000000.0,
+      "event_axes": [
+        {
+          "kind": "CHANNEL",
+          "name": "receiver",
+          "coords": [
+            0,
+            1
+          ]
+        },
+        {
+          "kind": "FREQUENCY",
+          "unit": "Hz",
+          "scale": 19531.25
+        }
+      ],
+      "events_per_class": {
+        "00000": 164,
+        "10000": 84,
+        "10001": 84,
+        "10010": 84,
+        "10011": 84,
+        "10100": 84,
+        "10101": 84,
+        "10110": 84,
+        "10111": 72,
+        "11000": 84
+      },
+      "roles": {
+        "library": {
+          "segments": 173,
+          "events": 692,
+          "rule": "the rest"
+        },
+        "test": {
+          "segments": 54,
+          "events": 216,
+          "rule": "each class's last quarter of segments by number"
+        }
+      },
+      "classes": {
+        "00000": "none, background",
+        "10000": "Bebop, on",
+        "10001": "Bebop, hovering",
+        "10010": "Bebop, flying",
+        "10011": "Bebop, flying+video",
+        "10100": "AR, on",
+        "10101": "AR, hovering",
+        "10110": "AR, flying",
+        "10111": "AR, flying+video",
+        "11000": "Phantom, on"
+      },
+      "sha256": "fad92625dbbd9e3036b681ed5b22040001886ddf0268c58695afa1535bd435b3",
+      "made": "2026-12-08"
+    },
+    "waveform_n2.npz": {
+      "input": "waveform",
+      "per_segment": 2,
+      "events": 454,
+      "segments": 227,
+      "shape": [
+        2,
+        4096
+      ],
+      "dtype": "float32",
+      "samples_per_event": 4096,
+      "ms_per_event": 0.1024,
+      "sample_rate_hz": 40000000.0,
+      "event_axes": [
+        {
+          "kind": "CHANNEL",
+          "name": "receiver",
+          "coords": [
+            0,
+            1
+          ]
+        },
+        {
+          "kind": "TIME",
+          "unit": "s",
+          "scale": 2.5e-08
+        }
+      ],
+      "events_per_class": {
+        "00000": 82,
+        "10000": 42,
+        "10001": 42,
+        "10010": 42,
+        "10011": 42,
+        "10100": 42,
+        "10101": 42,
+        "10110": 42,
+        "10111": 36,
+        "11000": 42
+      },
+      "roles": {
+        "library": {
+          "segments": 173,
+          "events": 346,
+          "rule": "the rest"
+        },
+        "test": {
+          "segments": 54,
+          "events": 108,
+          "rule": "each class's last quarter of segments by number"
+        }
+      },
+      "classes": {
+        "00000": "none, background",
+        "10000": "Bebop, on",
+        "10001": "Bebop, hovering",
+        "10010": "Bebop, flying",
+        "10011": "Bebop, flying+video",
+        "10100": "AR, on",
+        "10101": "AR, hovering",
+        "10110": "AR, flying",
+        "10111": "AR, flying+video",
+        "11000": "Phantom, on"
+      },
+      "sha256": "575ef7b9bdcae1b19cdafe552d6f4ff231fc6f09ff2da2c5c6e07f507e0f453c",
+      "made": "2026-12-08"
+    }
+  },
+  "source": "DroneRF, Mendeley Data v1, doi:10.17632/f4c2b4n755.1, CC BY 4.0"
+}
