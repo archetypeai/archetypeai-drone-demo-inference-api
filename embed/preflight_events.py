@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Stage 2a: check the events Stage 2 would send, against OmegaRF's rules. Read-only, no API key.
 
-    python embed/preflight_events.py            # --input spectrogram --per-segment 4 --batch 16, as Stage 2
+    python embed/preflight_events.py            # --input spectrogram --per-segment 4 --batch 8, as Stage 2
 
 Builds the events with the same function Stage 2 uses (embed.build_events), then checks what the
 Inference API would refuse (400/413) or what would make a result misleading: values per event
@@ -30,14 +30,13 @@ UNITS = {"", "s", "Hz", "m", "1/m", "m/s", "rad", "Pa", "V", "A", "T", "m/s2", "
          "S", "S/m", "ohm", "m3/s"}
 DTYPES = {"rf32_le": 4, "rf64_le": 8, "ri16_le": 2, "ri8": 1, "cf32_le": 8, "cf64_le": 16, "ci16_le": 4, "ci8": 2}
 MAX_BODY = 2 * 1024 * 1024
-SECONDS_PER_EVENT = 0.8              # measured on staging, December 2026, 16 events per request
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--input", default="spectrogram", choices=list(SPAN))
     ap.add_argument("--per-segment", type=int, default=4)
-    ap.add_argument("--batch", type=int, default=16)
+    ap.add_argument("--batch", type=int, default=8)
     a = ap.parse_args()
     r = Report(f"Stage 2a: event preflight (--input {a.input} --per-segment {a.per_segment} --batch {a.batch})")
     events, codes, seg_ids = build_events(a.input, a.per_segment)
@@ -95,8 +94,8 @@ def main() -> int:
             f"{a.batch} > {api.MAX_EVENTS}: refused (400)")
     r.check(max(sizes) < MAX_BODY, "request body < 2 MiB", f"largest {max(sizes) / 1e6:.2f} MB of {MAX_BODY / 1e6:.2f}",
             f"largest {max(sizes) / 1e6:.2f} MB: refused before the model (413)")
-    if a.batch > 16:
-        r.add("WARN", "request time", f"{a.batch} events a request has timed out on staging (504); 16 has not")
+    if a.batch > 8:
+        r.add("WARN", "request time", f"{a.batch} events a request can exceed the model's time budget of about a minute (504); 8 has not")
 
     per_code = collections.Counter(codes)
     per_seg = collections.Counter(seg_ids)
@@ -108,8 +107,7 @@ def main() -> int:
     r.check(both == set(per_code), "every class in library and test",
             "  ".join(f"{rr} {int((role == rr).sum())} events" for rr in ("library", "test")),
             f"classes missing a role: {sorted(set(per_code) - both)}")
-    mins = len(events) * SECONDS_PER_EVENT / 60
-    r.add("INFO", "Stage 2 estimate", f"{len(batches)} requests, about {mins:.0f} min at {SECONDS_PER_EVENT} s an event")
+    r.add("INFO", "Stage 2b requests", f"{len(batches)} of up to {a.batch} events, one at a time")
     return r.finish()
 
 

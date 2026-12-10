@@ -23,20 +23,18 @@
   consumer drones and background WiFi/Bluetooth, recorded by two receivers covering the 2.4 GHz band. **The prepared
   events are committed** (`data/prepared/`, 35 MB), so you can skip the 4 GB download and start at Stage 2a.
 
-| Stage | What happens | Time |
-|---|---|---|
-| 0a | download DroneRF in a browser (4.0 GB zip) | a few min |
-| 0b | read the 454 CSV files out of the archives, write SigMF | ~2 min |
-| 1a | look at them: counts per class, spectrograms | ~10 s |
-| 1b | **data preflight**: counts, pairing, lengths, duplicates, silence, levels | ~5 s |
-| 1c | **prepare** every event's numbers and its role (library or test) into `data/prepared/` (committed) | ~5 s |
-| 2a | **event preflight**: every event against OmegaRF's rules, before any API call | ~30 s |
-| 2b | **embed** 908 events with OmegaRF (4 per segment, 9.8 ms each) | ~13 min |
-| 3a | **select** on the library: input and classifier, by grouped cross-validation; freeze them | ~3 min |
-| 3b | **test**, once: the frozen settings on the test captures, against two references and the paper | ~10 s |
-| 3c | optional: figures, from raw signal to embedding, and the embedding space | ~30 s |
-
-Stage 2b runs on the platform; its time depends on load. Measured on staging, December 2026.
+| Stage | What happens |
+|---|---|
+| 0a | download DroneRF in a browser (4.0 GB zip) |
+| 0b | read the 454 CSV files out of the archives, write SigMF |
+| 1a | look at them: counts per class, spectrograms |
+| 1b | **data preflight**: counts, pairing, lengths, duplicates, silence, levels |
+| 1c | **prepare** every event's numbers and its role (library or test) into `data/prepared/` (committed) |
+| 2a | **event preflight**: every event against OmegaRF's rules, before any API call |
+| 2b | **embed** 908 events with OmegaRF (4 per segment, 9.8 ms each) |
+| 3a | **select** on the library: input and classifier, by grouped cross-validation; freeze them |
+| 3b | **test**, once: the frozen settings on the test captures, against two references and the paper |
+| 3c | optional: figures, from raw signal to embedding, and the embedding space |
 
 ## The scenario
 
@@ -140,8 +138,7 @@ cp .env.example .env               # then fill in ATAI_API_KEY
   check `env | grep ATAI`: a key meant for another deployment is set in the shell. `unset ATAI_API_KEY
   ATAI_API_ENDPOINT`, or run `env -u ATAI_API_KEY -u ATAI_API_ENDPOINT python ...`. Stage 2b prints the endpoint it uses
   first.
-- **OmegaRF is on staging** as of December 2026, so `.env.example` points there; use a staging key. Only Stage 2b needs
-  a key.
+- **Only Stage 2b needs a key.** Everything else runs offline.
 - **Reading RAR** needs `bsdtar` (built into macOS; on Linux `apt install libarchive-tools`) or `unrar`. Only
   Stage 0b reads RAR.
 
@@ -254,10 +251,10 @@ would refuse or what would quietly mislead the model:
 - **Accepted, but wrong:** a TIME axis that doesn't cover the samples the event was built from (the model would read
   the wrong time scale), constant events, values at the dB floor, segments with uneven event counts.
 - **Roles:** every class has events in both the library and the test.
-- **INFO:** events per class, and Stage 2b's estimated time.
+- **INFO:** events per class, and how many requests Stage 2b will make.
 
 **Expect:** `13 PASS, 0 WARN, 0 FAIL, 3 INFO`. `--batch 40` shows a FAIL (over 32 events a request) and a WARN (a
-request that large has timed out on staging).
+request that large has timed out).
 
 ### Stage 2b: embed
 
@@ -269,17 +266,18 @@ python embed/embed.py                      # --input spectrogram (default) | spe
 - **Spectrogram event:** `dtype` `rf32_le`, `shape` `[2, 32, 128]`, axes `CHANNEL` (the receivers), `TIME` (`unit`
   `s`, `scale` 0.3072 ms) and `FREQUENCY` (`unit` `Hz`, `scale` 156.25 kHz), values in dB (`phys.amp_log` `DB`,
   `amp_role` `PSD`).
-- **Requests:** 16 events each, one at a time. Four at once ran out of the model's time budget (`504 query_timeout`).
+- **Requests:** 8 events each, one at a time. A request has about a minute: 16 events took most of it, and two requests
+  at once ran out of it (`504 query_timeout`).
 
 **Expect:** `227 segments -> 908 events, input spectrogram [2, 32, 128] (9.83 ms each)`, then `wrote
-out/embed/spectrogram_n4.npz: (908, 1024)`, about 0.8 s per event. Both roles are embedded; labels and roles are
+out/embed/spectrogram_n4.npz: (908, 1024)`. Both roles are embedded; labels and roles are
 never sent.
 
 **Run again**, it keeps the embeddings in `out/embed/` (`kept out/embed/spectrogram_n4.npz: already embedded, no API
 calls made`) as long as they match `data/prepared/`; `--force` embeds again.
 
-**Optional, to compare inputs in Stage 3a:** `python embed/embed.py --input spectrum` (~4 min) and
-`python embed/embed.py --input waveform --per-segment 2` (~20 min: 2.7 s an event). Stage 3a compares whichever
+**Optional, to compare inputs in Stage 3a:** `python embed/embed.py --input spectrum` and
+`python embed/embed.py --input waveform --per-segment 2 --batch 2` (about three times the cost an event, so fewer a request). Stage 3a compares whichever
 inputs are embedded; with the spectrogram alone it chooses only the classifier.
 
 ### Stage 3a: select, on the library
@@ -352,7 +350,7 @@ python classify/explain.py
 
 ## Results
 
-Staging, December 2026, `newton-omegarf:1.0-large`, spectrogram input, linear probe.
+December 2026, `newton-omegarf:1.0-large`, spectrogram input, linear probe.
 
 | | detect (2) | drone (4) | mode (10) |
 |---|---|---|---|

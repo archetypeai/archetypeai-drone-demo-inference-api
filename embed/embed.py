@@ -117,7 +117,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--input", default="spectrogram", choices=list(SPAN))
     ap.add_argument("--per-segment", type=int, default=4, help="events per segment, at evenly spaced times")
-    ap.add_argument("--batch", type=int, default=16, help=f"events per request (at most {api.MAX_EVENTS})")
+    ap.add_argument("--batch", type=int, default=8, help=f"events per request (at most {api.MAX_EVENTS})")
     ap.add_argument("--force", action="store_true", help="embed again even if out/embed/ already holds this input")
     a = ap.parse_args()
     out = f"out/embed/{a.input}_n{a.per_segment}.npz"
