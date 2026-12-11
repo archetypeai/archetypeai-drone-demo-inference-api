@@ -139,6 +139,9 @@ cp .env.example .env               # then fill in ATAI_API_KEY
   ATAI_API_ENDPOINT`, or run `env -u ATAI_API_KEY -u ATAI_API_ENDPOINT python ...`. Stage 2b prints the endpoint it uses
   first.
 - **Only Stage 2b needs a key.** Everything else runs offline.
+- **Free trial:** OmegaRF (`newton-omegarf:1.0-large`) is also served on the free trial. Use a free-trial key with
+  `ATAI_API_ENDPOINT=https://try.archetypeai.app/api`. The free trial is performance-limited:
+  measured at about 25 s per 8-event request, so Stage 2b takes much longer than on production.
 - **Reading RAR** needs `bsdtar` (built into macOS; on Linux `apt install libarchive-tools`) or `unrar`. Only
   Stage 0b reads RAR.
 
