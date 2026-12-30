@@ -395,7 +395,7 @@ Reading it:
 
 | Path | What it is |
 |---|---|
-| `omegarf_api.py` | stdlib client: `.env`, `embed()` with retries |
+| `omegarf_api.py` | `.env` and the call, on the official [`archetypeai`](https://github.com/archetypeai/python-client) client: `embed()` with retries |
 | `prep/extract.py` | Stage 0b: archives → SigMF; the class codes |
 | `prep/look.py` | Stage 1a: counts and spectrograms |
 | `prep/preflight_data.py` | Stage 1b: the data checks |
